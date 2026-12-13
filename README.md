@@ -1,5 +1,7 @@
 # Financial Modelling & FP&A Portfolio (Python)
 
+**Shah Faisal | Finance & Analytics**
+
 A portfolio of **12 synthetic, Indian-market financial models** across education, tourism, FMCG, retail, fast fashion, e-commerce, HoReCa, manufacturing, logistics, SaaS, healthcare and infrastructure. Projects are designed as reproducible case studies, **not audited business data or investment recommendations**.
 
 ## Sector projects
