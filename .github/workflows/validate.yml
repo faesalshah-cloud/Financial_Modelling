@@ -19,3 +19,7 @@ jobs:
         with:
           name: financial-datasets
           path: datasets/
+      - name: Audit installed Python dependencies
+        run: |
+          python -m pip install pip-audit
+          python -m pip_audit --strict
