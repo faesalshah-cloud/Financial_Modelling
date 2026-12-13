@@ -4,11 +4,14 @@ import pandas as pd
 import streamlit as st
 from generate_datasets import generate
 
-st.set_page_config(page_title="Financial Modelling Portfolio", layout="wide")
-st.title("Multi-industry FP&A | Financial Modelling")
+st.set_page_config(page_title="Financial Modelling Studio", layout="wide", initial_sidebar_state="expanded")
+st.title("Financial Modelling Studio")
+st.sidebar.caption("Shah Finance Analytics | Portfolio demonstration")
+st.sidebar.markdown("[Source code](https://github.com/faesalshah-cloud/Financial_Modelling)")
+st.sidebar.info("Synthetic data only. Not financial advice or a production client system.")
 st.caption("Illustrative synthetic data • INR lakh for corporate models; INR crore for infrastructure.")
 ROOT = Path(__file__).resolve().parent
-@st.cache_data
+@st.cache_data(max_entries=1, show_spinner='Preparing financial datasets...')
 def load():
     sectors = generate()
     return {s: {p.stem: pd.read_csv(p) for p in (ROOT/'datasets'/s).glob('*.csv')} for s in sectors}
