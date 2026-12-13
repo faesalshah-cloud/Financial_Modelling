@@ -6,7 +6,7 @@ from generate_datasets import generate
 
 st.set_page_config(page_title="Financial Modelling Studio", layout="wide", initial_sidebar_state="expanded")
 st.title("Financial Modelling Studio")
-st.sidebar.caption("Shah Finance Analytics | Portfolio demonstration")
+st.sidebar.caption("Shah Faisal | Finance & Analytics | Portfolio demonstration")
 st.sidebar.markdown("[Source code](https://github.com/faesalshah-cloud/Financial_Modelling)")
 st.sidebar.info("Synthetic data only. Not financial advice or a production client system.")
 st.caption("Illustrative synthetic data • INR lakh for corporate models; INR crore for infrastructure.")
