@@ -1,4 +1,40 @@
-# Education FP&A | Python Financial Model
+# Financial Modelling & FP&A Portfolio (Python)
+
+A portfolio of **12 synthetic, Indian-market financial models** across education, tourism, FMCG, retail, fast fashion, e-commerce, HoReCa, manufacturing, logistics, SaaS, healthcare and infrastructure. Projects are designed as reproducible case studies, **not audited business data or investment recommendations**.
+
+## Sector projects
+
+| Sector | Python source | Key drivers |
+|---|---|---|
+| Education | [Existing education model](main.py) | Centres, enrolments, fees, working capital |
+| Tourism | [Tourism model](02_tourism/tourism_financial_model.py) | Tour bookings, peak/off-peak packages |
+| FMCG | [FMCG model](03_fmcg/fmcg_financial_model.py) | Unit sales, distribution and inventory |
+| Retail | [Retail model](04_retail/retail_financial_model.py) | Store productivity and basket sales |
+| Fast fashion | [Fast fashion model](05_fast_fashion/fast_fashion_financial_model.py) | Sell-through, markdowns, clearance |
+| E-commerce | [E-commerce model](06_ecommerce/ecommerce_financial_model.py) | Orders, returns and CAC |
+| HoReCa | [Hospitality model](07_horeca/horeca_financial_model.py) | Occupancy, ADR, RevPAR, food sales |
+| Manufacturing | [Manufacturing model](08_manufacturing/manufacturing_financial_model.py) | Capacity, utilisation, unit costs |
+| Logistics | [Logistics model](09_logistics/logistics_financial_model.py) | Fleet and delivery economics |
+| SaaS | [SaaS model](10_saas/saas_financial_model.py) | Churn, MRR and ARR |
+| Healthcare | [Healthcare model](11_healthcare/healthcare_financial_model.py) | Bed occupancy, inpatient/outpatient revenue |
+| Infrastructure | [BOT toll road model](12_infrastructure/infrastructure_financial_model.py) | Construction, traffic, debt service, IRR/DSCR |
+
+## Run a sector model
+
+Requires Python 3.9+ and standard library only.
+
+```bash
+python 02_tourism/tourism_financial_model.py
+python 12_infrastructure/infrastructure_financial_model.py
+python -m unittest discover -s 12_infrastructure -v
+```
+
+Each sector script writes its computed CSV outputs into its own folder. All figures are indicative and synthetic. The ten industry models share a financial statement and DCF framework with sector-specific operating economics; the infrastructure case uses a project-finance structure.
+
+---
+
+## Education model details (existing project)
+
 A reproducible portfolio case for a fictional Indian multi-centre coaching business. FY24–26 are simulated historical periods; FY27–31 are forecasts. All monetary amounts are INR lakh. No confidential or audited company data is used.
 
 ## Run
