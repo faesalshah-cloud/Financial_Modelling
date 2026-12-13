@@ -52,3 +52,16 @@ Revenue = centres × enrolment per centre × annual fee × (1 − discount). Ope
 
 ## Limitations
 Annual model, simplified tax and working capital assumptions, no financing plug or capacity constraint. Negative cash, if present, indicates a funding gap. No monthly budget, centre-level reporting, SQL database or Power BI dashboard is included. Outputs are illustrative, not investment advice.
+
+## Interactive dashboard and automated validation
+
+Run locally with Python 3.11:
+
+```bash
+python -m pip install -r requirements.txt
+python generate_datasets.py
+python -m unittest discover -s tests -v
+streamlit run app.py
+```
+
+Select an industry and scenario to explore financial statements, cash flow, valuations and sensitivity. Infrastructure uses INR crore; other sectors use INR lakh. All data are synthetic. The generator collects 36 CSV files in datasets/; GitHub Actions publishes them as a downloadable workflow artifact after successful validation. Original model files are unchanged. For Streamlit Community Cloud, select this repository, main branch and app.py.
