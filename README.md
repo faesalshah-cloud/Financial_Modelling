@@ -2,7 +2,7 @@
 
 **Shah Faisal | Finance & Analytics**
 
-A portfolio of **12 synthetic, Indian-market financial models** across education, tourism, FMCG, retail, fast fashion, e-commerce, HoReCa, manufacturing, logistics, SaaS, healthcare and infrastructure. Projects are designed as reproducible case studies, **not audited business data or investment recommendations**.
+A portfolio of **12 synthetic, Indian-market financial models** across education, tourism, FMCG, retail, fast fashion, e-commerce, HoReCa, manufacturing, logistics, SaaS, healthcare and infrastructure, plus a customer churn prediction and retention analytics case study. Financial projects are designed as reproducible case studies, **not audited business data or investment recommendations**.
 
 ## Sector projects
 
@@ -20,6 +20,7 @@ A portfolio of **12 synthetic, Indian-market financial models** across education
 | SaaS | [SaaS model](10_saas/saas_financial_model.py) | Churn, MRR and ARR |
 | Healthcare | [Healthcare model](11_healthcare/healthcare_financial_model.py) | Bed occupancy, inpatient/outpatient revenue |
 | Infrastructure | [BOT toll road model](12_infrastructure/infrastructure_financial_model.py) | Construction, traffic, debt service, IRR/DSCR |
+| Customer analytics | [Churn prediction and retention project](customer_churn/README.md) | Churn classification, risk segmentation and retention programmes |
 
 ## Run a sector model
 
@@ -31,7 +32,11 @@ python 12_infrastructure/infrastructure_financial_model.py
 python -m unittest discover -s 12_infrastructure -v
 ```
 
-Each sector script writes its computed CSV outputs into its own folder. All figures are indicative and synthetic. The ten industry models share a financial statement and DCF framework with sector-specific operating economics; the infrastructure case uses a project-finance structure.
+Each sector script writes its computed CSV outputs into its own folder. All financial-model figures are indicative and synthetic. The ten industry models share a financial statement and DCF framework with sector-specific operating economics; the infrastructure case uses a project-finance structure.
+
+## Customer churn analytics
+
+See [Customer Churn Prediction & Retention Analytics](customer_churn/README.md) for setup, methodology, evaluation, retention programmes and responsible-use limitations. The customer dataset and individual risk scores are not committed to this public repository.
 
 ---
 
@@ -40,6 +45,7 @@ Each sector script writes its computed CSV outputs into its own folder. All figu
 A reproducible portfolio case for a fictional Indian multi-centre coaching business. FY24–26 are simulated historical periods; FY27–31 are forecasts. All monetary amounts are INR lakh. No confidential or audited company data is used.
 
 ## Run
+
 Python 3.9+; no third-party dependencies.
 
 ```bash
@@ -50,9 +56,11 @@ python -m unittest -v
 Edit `assumptions.py` to change business drivers. `financial_model.py` calculates integrated statements; `valuation.py` calculates DCF and sensitivity; `main.py` exports CSV files for Excel or Power BI. `test_model.py` checks reconciliation and valuation behaviour.
 
 ## Methodology
+
 Revenue = centres × enrolment per centre × annual fee × (1 − discount). Operating expenses use revenue ratios and centre rent. Working capital uses collection/payment days and deferred revenue. Capex includes expansion and maintenance; depreciation and interest use opening balances. Equity accumulates retained earnings. No dividends or new equity are assumed. FCFF uses unlevered cash taxes. DCF uses FY26 closing cash and debt and year-end discounting. Upside/downside vary forecast enrolment and pricing only. Expenses and capex are positive magnitudes; investing cash flow is negative.
 
 ## Limitations
+
 Annual model, simplified tax and working capital assumptions, no financing plug or capacity constraint. Negative cash, if present, indicates a funding gap. No monthly budget, centre-level reporting, SQL database or Power BI dashboard is included. Outputs are illustrative, not investment advice.
 
 ## Interactive dashboard and automated validation
@@ -67,7 +75,6 @@ streamlit run app.py
 ```
 
 Select an industry and scenario to explore financial statements, cash flow, valuations and sensitivity. Infrastructure uses INR crore; other sectors use INR lakh. All data are synthetic. The generator collects 36 CSV files in datasets/; GitHub Actions publishes them as a downloadable workflow artifact after successful validation. Original model files are unchanged. For Streamlit Community Cloud, select this repository, main branch and app.py.
-
 
 ## Live dashboard
 
@@ -85,7 +92,6 @@ Select an industry and scenario to explore financial statements, cash flow, valu
 | Corporate Finance Studio | [Launch](https://shah-corporate-finance.streamlit.app/) | [GitHub](https://github.com/faesalshah-cloud/Corporate_Finance) |
 | AI Finance Intelligence | [Launch](https://shah-ai-finance.streamlit.app/) | [GitHub](https://github.com/faesalshah-cloud/AI_Finance_Automation) |
 | Infrastructure Finance Studio | [Launch](https://shah-infrastructure-finance.streamlit.app/) | [GitHub](https://github.com/faesalshah-cloud/Infrastructure_Project_Finance) |
-
 
 ## Professional profile
 
