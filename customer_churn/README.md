@@ -1,8 +1,21 @@
 # Customer Churn Prediction & Retention Analytics
 
-A reproducible machine-learning case study using the Telco Customer Churn dataset. The project identifies churn patterns, compares predictive classifiers, scores active customers using out-of-fold probabilities, and translates the results into targeted retention programmes.
+A reproducible machine-learning case study using the Telco Customer Churn dataset. It identifies churn patterns, compares predictive classifiers, scores active customers using out-of-fold probabilities, and translates findings into targeted retention programmes.
 
-## Scope
+## Interactive retention dashboard
+
+A local-first Streamlit dashboard provides model performance, risk-band distribution, predictive drivers, churn segment analysis, customer-level action prompts, threshold trade-offs and an assumption-based retention economics calculator.
+
+Run from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run customer_churn/dashboard.py
+```
+
+Upload the CSV through the sidebar and select **Run churn analysis**. The dashboard processes the uploaded file locally in the app process. Do not deploy it publicly with identifiable customer data or share customer-level downloads.
+
+## Model pipeline
 
 - Data validation and numeric cleaning of `TotalCharges`
 - Stratified 80/20 holdout evaluation of Logistic Regression, Random Forest and Gradient Boosting
@@ -15,26 +28,15 @@ A reproducible machine-learning case study using the Telco Customer Churn datase
 
 ## Dataset
 
-Use the public IBM/Kaggle-style Telco Customer Churn CSV locally. The expected file includes `customerID`, `Churn`, `tenure`, `Contract`, `MonthlyCharges` and `TotalCharges`, alongside the other customer attributes.
+Use the Telco Customer Churn CSV locally. Expected fields include `customerID`, `Churn`, `tenure`, `Contract`, `MonthlyCharges` and `TotalCharges`, alongside other customer attributes.
 
-**Do not commit the raw customer file, customer-level predictions, or model artifacts to this public repository.** Place the CSV outside version control and pass its local path to the script.
-
-## Run locally
-
-From the repository root:
-
-```bash
-python -m pip install -r requirements.txt
-python customer_churn/churn_retention.py --data /path/to/WA_Fn-UseC_-Telco-Customer-Churn.csv --output customer_churn/outputs
-```
-
-Generated outputs include model metrics, threshold analysis, feature importance, aggregate segment tables, local customer risk scores, a serialized model and a JSON summary. The output directory and sensitive files are excluded by `.gitignore`.
+**Do not commit the raw customer file, customer-level predictions, or model artifacts to this public repository.** The repository ignore rules exclude common data and output paths.
 
 ## Historical case-study findings
 
 On the supplied 7,043-row dataset, historical churn is approximately 26.54%. Month-to-month customers have a 42.71% churn rate versus 11.27% for one-year contracts and 2.83% for two-year contracts. Customers with six months or less tenure have a 52.94% historical churn rate.
 
-A Gradient Boosting baseline achieved holdout ROC-AUC 0.8435, average precision 0.6643 and Brier score 0.1358 in the recorded analysis. A 0.35 threshold identified 265 of 374 churners in the holdout (70.9% recall), with 206 false positives. These figures are reproducibility reference points, not guaranteed results across library versions or different data splits.
+A Gradient Boosting baseline achieved holdout ROC-AUC 0.8435, average precision 0.6643 and Brier score 0.1358 in the recorded analysis. These figures are reference points from the prior run, not guaranteed results across library versions or different splits.
 
 ## Retention playbook
 
@@ -46,7 +48,7 @@ A Gradient Boosting baseline achieved holdout ROC-AUC 0.8435, average precision 
 | Customers lacking support/security add-ons | Targeted service trial or bundle | Offer uptake and retained contribution |
 | High predicted risk | Human-reviewed, personalised outreach | Incremental save rate |
 
-Do not offer discounts solely because a model score is high. Compare expected retained contribution with incentive and contact costs, and use controlled experiments to measure incremental uplift.
+The dashboard's ROI calculator uses user-entered contribution, assumed save uplift, retained months and campaign costs. It is a scenario calculator, not causal uplift measurement. Run controlled experiments to estimate incremental saves before using ROI for budget approval.
 
 ## Limitations and responsible use
 
@@ -54,14 +56,6 @@ Do not offer discounts solely because a model score is high. Compare expected re
 - Random holdout performance is not a substitute for out-of-time validation.
 - Risk probabilities require calibration checks before being interpreted as true probabilities.
 - Feature importance is predictive association, not causal explanation.
-- No customer lifetime value, campaign cost, offer response or treatment-control data is supplied; retention ROI and causal uplift cannot be calculated from this dataset alone.
+- No customer lifetime value, campaign cost, offer response or treatment-control data is supplied; retention ROI and causal uplift cannot be calculated from the dataset alone.
 - Review fairness, privacy, consent, data retention and applicable laws before operational use.
-- The sample's customer identifiers and individual risk scores must remain local.
-
-## Next steps
-
-1. Add out-of-time validation on later customer cohorts.
-2. Calibrate probabilities and monitor drift.
-3. Integrate customer contribution margin and retention costs.
-4. Run randomised retention experiments and estimate uplift.
-5. Build a Power BI or Streamlit dashboard using aggregate, privacy-safe outputs.
+- Customer identifiers and individual risk scores must remain local and access-controlled.
