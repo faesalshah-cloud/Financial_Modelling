@@ -36,7 +36,16 @@ Each sector script writes its computed CSV outputs into its own folder. All fina
 
 ## Customer churn analytics
 
-See [Customer Churn Prediction & Retention Analytics](customer_churn/README.md) for setup, methodology, evaluation, retention programmes and responsible-use limitations. The customer dataset and individual risk scores are not committed to this public repository.
+See [Customer Churn Prediction & Retention Analytics](customer_churn/README.md) for setup, methodology, evaluation, retention programmes and responsible-use limitations.
+
+Launch the local interactive retention dashboard from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+streamlit run customer_churn/dashboard.py
+```
+
+Upload an authorised churn CSV to explore model performance, customer risk bands, churn segments, recommended human-reviewed actions and scenario-based retention economics. Customer-level records are processed locally and are not committed to this public repository.
 
 ---
 
