@@ -24,7 +24,7 @@ A portfolio of **12 synthetic, Indian-market financial models** across education
 
 ## Run a sector model
 
-Requires Python 3.9+ and standard library only.
+The standalone sector scripts use Python 3.9+ and the Python standard library. The interactive dashboard and data-generation workflow use the packages in `requirements.txt`.
 
 ```bash
 python 02_tourism/tourism_financial_model.py
@@ -32,7 +32,7 @@ python 12_infrastructure/infrastructure_financial_model.py
 python -m unittest discover -s 12_infrastructure -v
 ```
 
-Each sector script writes its computed CSV outputs into its own folder. All financial-model figures are indicative and synthetic. The ten industry models share a financial statement and DCF framework with sector-specific operating economics; the infrastructure case uses a project-finance structure.
+Each sector script writes its computed CSV outputs into its own folder. All financial-model figures are indicative and synthetic. The twelve industry models share a financial statement and DCF framework with sector-specific operating economics; the infrastructure case uses a project-finance structure.
 
 ## Customer churn analytics
 
