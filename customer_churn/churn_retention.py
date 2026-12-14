@@ -140,13 +140,12 @@ def run(data_path: str | Path, output_dir: str | Path, random_state: int = 42):
     # historical active-customer risk. This is for prioritisation, not live deployment.
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=random_state)
     oof_probability = cross_val_predict(
-        build_pipeline({**schema, "estimator": GradientBoostingClassifier(
-            random_state=random_state
-        )}),
+        build_pipeline({**schema, "estimator": candidates[selected_name]}),
         X, y, cv=cv, method="predict_proba", n_jobs=-1
     )[:, 1]
-    scored = df.loc[df[TARGET] == "No", [ID, "tenure", "Contract",
-        "MonthlyCharges", "TotalCharges"]].copy()
+    score_columns = [ID, "tenure", "Contract", "MonthlyCharges", "TotalCharges"]
+    score_columns += [c for c in ("TechSupport", "OnlineSecurity") if c in df.columns]
+    scored = df.loc[df[TARGET] == "No", score_columns].copy()
     scored["predicted_churn_probability_oof"] = oof_probability[df[TARGET].eq("No").to_numpy()]
     scored["risk_band"] = pd.cut(
         scored["predicted_churn_probability_oof"],
