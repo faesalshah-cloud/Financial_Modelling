@@ -1,0 +1,10 @@
+# Local customer data and sensitive outputs
+customer_churn/data/
+customer_churn/outputs/
+**/WA_Fn-UseC_-Telco-Customer-Churn.csv
+**/*customer*risk*score*.csv
+**/*churn_model*.joblib
+*.joblib
+__pycache__/
+*.py[cod]
+.venv/
